@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrenman Düzenle - Calisthenics Takip</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Calisthenics Takip</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ekle.html">Antrenman Ekle</a></li>
+                    <li class="nav-item"><a class="nav-link" href="liste.html">Antrenman Listesi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5" style="max-width: 600px;">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">Antrenmanı Güncelle</h4>
+            </div>
+            <div class="card-body">
+                <div id="mesajKutusu" class="d-none alert" role="alert"></div>
+
+                <form id="duzenleFormu">
+                    <div class="mb-3">
+                        <label for="hareket" class="form-label">Hareket Adı *</label>
+                        <input type="text" class="form-control" id="hareket" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="set_sayisi" class="form-label">Set Sayısı *</label>
+                            <input type="number" class="form-control" id="set_sayisi" min="1" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="tekrar_sayisi" class="form-label">Tekrar Sayısı *</label>
+                            <input type="number" class="form-control" id="tekrar_sayisi" min="1" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="tarih" class="form-label">Tarih *</label>
+                        <input type="date" class="form-control" id="tarih" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="notlar" class="form-label">Notlar</label>
+                        <textarea class="form-control" id="notlar" rows="2"></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success flex-grow-1">Güncelle</button>
+                        <a href="liste.html" class="btn btn-secondary">İptal</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const kayitId = urlParams.get('id');
+        const mesajKutusu = document.getElementById('mesajKutusu');
+
+        if (!kayitId) {
+            mesajKutusu.classList.remove('d-none');
+            mesajKutusu.classList.add('alert-danger');
+            mesajKutusu.textContent = 'Geçersiz kayıt numarası (ID).';
+        } else {
+            fetch(`/api/antrenmanlar/${kayitId}`)
+                .then(res => {
+                    if (!res.ok) throw new Error('Kayıt bulunamadı');
+                    return res.json();
+                })
+                .then(veri => {
+                    document.getElementById('hareket').value = veri.hareket;
+                    document.getElementById('set_sayisi').value = veri.set_sayisi;
+                    document.getElementById('tekrar_sayisi').value = veri.tekrar_sayisi;
+                    document.getElementById('tarih').value = veri.tarih;
+                    document.getElementById('notlar').value = veri.notlar || '';
+                })
+                .catch(err => {
+                    mesajKutusu.classList.remove('d-none');
+                    mesajKutusu.classList.add('alert-danger');
+                    mesajKutusu.textContent = err.message;
+                });
+        }
+
+        document.getElementById('duzenleFormu').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const guncelVeri = {
+                hareket: document.getElementById('hareket').value.trim(),
+                set_sayisi: Number(document.getElementById('set_sayisi').value),
+                tekrar_sayisi: Number(document.getElementById('tekrar_sayisi').value),
+                tarih: document.getElementById('tarih').value,
+                notlar: document.getElementById('notlar').value.trim()
+            };
+
+            fetch(`/api/antrenmanlar/${kayitId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(guncelVeri)
+            })
+            .then(res => res.json().then(data => ({ status: res.status, body: data })))
+            .then(sonuc => {
+                mesajKutusu.classList.remove('d-none', 'alert-success', 'alert-danger');
+                if (sonuc.status === 200) {
+                    mesajKutusu.classList.add('alert-success');
+                    mesajKutusu.textContent = sonuc.body.mesaj + ' Listeye yönlendiriliyorsunuz...';
+                    setTimeout(() => window.location.href = 'liste.html', 1200);
+                } else {
+                    mesajKutusu.classList.add('alert-danger');
+                    mesajKutusu.textContent = sonuc.body.hata || 'Güncelleme hatası.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
