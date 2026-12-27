@@ -65,11 +65,11 @@
             e.preventDefault(); // Sayfanın yenilenmesini engelle
 
             const veri = {
-                hareket: document.getElementById('hareket').value.trim(),
-                set_sayisi: Number(document.getElementById('set_sayisi').value),
-                tekrar_sayisi: Number(document.getElementById('tekrar_sayisi').value),
-                tarih: document.getElementById('tarih').value,
-                notlar: document.getElementById('notlar').value.trim()
+              hareket: document.getElementById('hareket').value, // (senin input id'lerin neyse ona göre kalsın)
+              set_sayisi: parseInt(document.getElementById('set_sayisi').value),
+              tekrar: parseInt(document.getElementById('tekrar').value),
+              tarih: document.getElementById('tarih').value,
+              notlar: document.getElementById('notlar').value
             };
 
             const mesajKutusu = document.getElementById('mesajKutusu');
@@ -82,7 +82,7 @@
             .then(res => res.json().then(data => ({ status: res.status, body: data })))
             .then(sonuc => {
                 mesajKutusu.classList.remove('d-none', 'alert-success', 'alert-danger');
-                if (sonuc.status === 201) {
+                if (sonuc.status === 200 || sonuc.status === 201) {
                     mesajKutusu.classList.add('alert-success');
                     mesajKutusu.textContent = sonuc.body.mesaj;
                     document.getElementById('ekleFormu').reset();
