@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calisthenics Takip - Ana Sayfa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Navbar (Üst Menü Component) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">Calisthenics Takip</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ekle.html">Antrenman Ekle</a></li>
+                    <li class="nav-item"><a class="nav-link" href="liste.html">Antrenman Listesi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Ana İçerik -->
+    <div class="container mt-5">
+        <div class="p-5 mb-4 bg-white rounded-3 shadow-sm text-center">
+            <h1 class="display-5 fw-bold">Kendi Vücut Ağırlığını Yönet!</h1>
+            <p class="fs-5 text-muted mt-3">
+                Şınav, barfiks, dips ve diğer calisthenics hareketlerini set ve tekrar sayılarıyla kolayca kaydet, geçmiş antrenmanlarını takip et.
+            </p>
+            <div class="mt-4">
+                <a href="ekle.html" class="btn btn-primary btn-lg me-2">Yeni Antrenman Ekle</a>
+                <a href="liste.html" class="btn btn-outline-secondary btn-lg">Geçmişi Görüntüle</a>
+            </div>
+        </div>
+
+        <!-- Özet Kart (Bootstrap Card Component) -->
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Toplam Kayıtlı Antrenman</h5>
+                        <p class="display-4 fw-bold text-primary mb-0" id="toplamSayi">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sayfa açıldığında toplam antrenman sayısını veritabanından çek
+        fetch('/api/antrenmanlar')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('toplamSayi').textContent = data.length;
+            })
+            .catch(err => console.error('Sayı alınamadı:', err));
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
