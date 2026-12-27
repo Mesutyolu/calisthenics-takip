@@ -1,102 +1,125 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antrenman Ekle - Calisthenics Takip</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antrenman Ekle - Calisthenics Takip</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body class="bg-light">
+<body class="bg-light d-flex flex-column min-vh-100">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="index.html">Calisthenics Takip</a>
-            <div class="collapse navbar-collapse">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="ekle.html">Antrenman Ekle</a></li>
-                    <li class="nav-item"><a class="nav-link" href="liste.html">Antrenman Listesi</a></li>
-                    <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-
-    <div class="container mt-5" style="max-width: 600px;">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">Yeni Antrenman Ekle</h4>
-            </div>
-            <div class="card-body">
-                <!-- Hata veya başarı mesajı alanı (Bootstrap Alert Component) -->
-                <div id="mesajKutusu" class="d-none alert" role="alert"></div>
-
-                <form id="ekleFormu">
-                    <div class="mb-3">
-                        <label for="hareket" class="form-label">Hareket Adı *</label>
-                        <input type="text" class="form-control" id="hareket" placeholder="Örn: Barfiks, Şınav, Dips" required>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 mb-3">
-                            <label for="set_sayisi" class="form-label">Set Sayısı *</label>
-                            <input type="number" class="form-control" id="set_sayisi" min="1" placeholder="Örn: 4" required>
-                        </div>
-                        <div class="col-md-6 mb-3">
-                            <label for="tekrar_sayisi" class="form-label">Tekrar Sayısı *</label>
-                            <input type="number" class="form-control" id="tekrar_sayisi" min="1" placeholder="Örn: 12" required>
-                        </div>
-                    </div>
-                    <div class="mb-3">
-                        <label for="tarih" class="form-label">Tarih *</label>
-                        <input type="date" class="form-control" id="tarih" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="notlar" class="form-label">Notlar (İsteğe Bağlı)</label>
-                        <textarea class="form-control" id="notlar" rows="2" placeholder="Örn: Son sette zorlandım..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-success w-100">Kaydet</button>
-                </form>
-            </div>
-        </div>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Calisthenics Takip</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link active" href="ekle.html">Antrenman Ekle</a></li>
+          <li class="nav-item"><a class="nav-link" href="liste.html">Liste</a></li>
+          <li class="nav-item"><a class="nav-link" href="hareketler.html">Hareketler</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+          <li class="nav-item"><a class="nav-link" href="giris.html" id="navAuthLink">Giriş Yap</a></li>
+        </ul>
+      </div>
     </div>
+  </nav>
 
-    <script>
-        document.getElementById('ekleFormu').addEventListener('submit', function(e) {
-            e.preventDefault(); // Sayfanın yenilenmesini engelle
+  <main class="container my-5 flex-grow-1" style="max-width: 600px;">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Yeni Antrenman Ekle</h4>
+      </div>
+      <div class="card-body p-4">
+        <div id="mesajKutusu" class="alert d-none" role="alert"></div>
 
-            const veri = {
-              hareket: document.getElementById('hareket').value, // (senin input id'lerin neyse ona göre kalsın)
-              set_sayisi: parseInt(document.getElementById('set_sayisi').value),
-              tekrar: parseInt(document.getElementById('tekrar').value),
-              tarih: document.getElementById('tarih').value,
-              notlar: document.getElementById('notlar').value
-            };
+        <form id="ekleFormu">
+          <div class="mb-3">
+            <label for="hareket" class="form-label">Hareket Adı *</label>
+            <input type="text" class="form-control" id="hareket" placeholder="Örn: Barfiks, Şınav, Dips" required>
+          </div>
 
-            const mesajKutusu = document.getElementById('mesajKutusu');
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="set_sayisi" class="form-label">Set Sayısı *</label>
+              <input type="number" class="form-control" id="set_sayisi" min="1" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="tekrar" class="form-label">Tekrar Sayısı *</label>
+              <input type="number" class="form-control" id="tekrar" min="1" required>
+            </div>
+          </div>
 
-            fetch('/api/antrenmanlar', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(veri)
-            })
-            .then(res => res.json().then(data => ({ status: res.status, body: data })))
-            .then(sonuc => {
-                mesajKutusu.classList.remove('d-none', 'alert-success', 'alert-danger');
-                if (sonuc.status === 200 || sonuc.status === 201) {
-                    mesajKutusu.classList.add('alert-success');
-                    mesajKutusu.textContent = sonuc.body.mesaj;
-                    document.getElementById('ekleFormu').reset();
-                } else {
-                    mesajKutusu.classList.add('alert-danger');
-                    mesajKutusu.textContent = sonuc.body.hata || 'Bir hata oluştu.';
-                }
-            })
-            .catch(() => {
-                mesajKutusu.classList.remove('d-none', 'alert-success');
-                mesajKutusu.classList.add('alert-danger');
-                mesajKutusu.textContent = 'Sunucuya bağlanılamadı.';
-            });
-        });
-    </script>
+          <div class="mb-3">
+            <label for="tarih" class="form-label">Tarih *</label>
+            <input type="date" class="form-control" id="tarih" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="notlar" class="form-label">Notlar (İsteğe Bağlı)</label>
+            <textarea class="form-control" id="notlar" rows="3" placeholder="Örn: Son sette zorlandım..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Kaydet</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ortak Footer -->
+  <footer class="bg-dark text-light py-3 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small">
+      <span>© 2026 Calisthenics Takip</span>
+      <span>İletişim: <a href="mailto:ornek@gmail.com" class="text-warning text-decoration-none">ornek@gmail.com</a></span>
+      <a href="hakkinda.html" class="text-light text-decoration-none">Hakkında & Öneriler</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const aktifKullanici = localStorage.getItem('kullanici_adi');
+    if (aktifKullanici) {
+      document.getElementById('navAuthLink').textContent = aktifKullanici;
+    }
+
+    document.getElementById('ekleFormu').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const mesajKutusu = document.getElementById('mesajKutusu');
+
+      const veri = {
+        hareket: document.getElementById('hareket').value.trim(),
+        set_sayisi: parseInt(document.getElementById('set_sayisi').value),
+        tekrar: parseInt(document.getElementById('tekrar').value),
+        tarih: document.getElementById('tarih').value,
+        notlar: document.getElementById('notlar').value.trim()
+      };
+
+      fetch('/api/antrenmanlar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(veri)
+      })
+      .then(res => res.json().then(data => ({ status: res.status, body: data })))
+      .then(sonuc => {
+        mesajKutusu.classList.remove('d-none', 'alert-success', 'alert-danger');
+        if (sonuc.status === 200 || sonuc.status === 201) {
+          mesajKutusu.classList.add('alert-success');
+          mesajKutusu.textContent = sonuc.body.mesaj || 'Antrenman başarıyla eklendi!';
+          document.getElementById('ekleFormu').reset();
+        } else {
+          mesajKutusu.classList.add('alert-danger');
+          mesajKutusu.textContent = sonuc.body.hata || 'Bir hata oluştu.';
+        }
+      })
+      .catch(() => {
+        mesajKutusu.classList.remove('d-none', 'alert-success', 'alert-danger');
+        mesajKutusu.classList.add('alert-danger');
+        mesajKutusu.textContent = 'Sunucuya bağlanılamadı.';
+      });
+    });
+  </script>
 </body>
 </html>
