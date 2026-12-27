@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş Yap / Kayıt Ol - Calisthenics Takip</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Calisthenics Takip</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="ekle.html">Antrenman Ekle</a></li>
+          <li class="nav-item"><a class="nav-link" href="liste.html">Liste</a></li>
+          <li class="nav-item"><a class="nav-link" href="hareketler.html">Hareketler</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+          <li class="nav-item"><a class="nav-link active" href="giris.html">Giriş Yap</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5 flex-grow-1" style="max-width: 500px;">
+    <div id="aktifHesapKutusu" class="card border-0 shadow-sm p-4 text-center d-none">
+      <h4>Hoş geldin, <span id="aktifAd"></span>!</h4>
+      <p class="text-muted mb-3">Hesabın bu tarayıcıda kaydedildi.</p>
+      <button class="btn btn-outline-danger btn-sm" onclick="cikisYap()">Çıkış Yap</button>
+    </div>
+
+    <div id="authFormKutusu" class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <ul class="nav nav-tabs mb-3" role="tablist">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#girisTab">Giriş Yap</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#kayitTab">Kayıt Ol</button>
+          </li>
+        </ul>
+
+        <div id="authMesaj"></div>
+
+        <div class="tab-content">
+          <!-- Giriş Yap -->
+          <div class="tab-pane fade show active" id="girisTab">
+            <form id="girisForm">
+              <div class="mb-3">
+                <label class="form-label">E-posta</label>
+                <input type="email" class="form-control" id="girisEmail" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Şifre</label>
+                <input type="password" class="form-control" id="girisSifre" required>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="hesabiKaydet" checked>
+                <label class="form-check-label" for="hesabiKaydet">Hesabı kaydet (beni hatırla)</label>
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
+            </form>
+          </div>
+
+          <!-- Kayıt Ol -->
+          <div class="tab-pane fade" id="kayitTab">
+            <form id="kayitForm">
+              <div class="mb-3">
+                <label class="form-label">Kullanıcı Adı</label>
+                <input type="text" class="form-control" id="kayitAd" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">E-posta</label>
+                <input type="email" class="form-control" id="kayitEmail" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Şifre (en az 4 karakter)</label>
+                <input type="password" class="form-control" id="kayitSifre" minlength="4" required>
+              </div>
+              <button type="submit" class="btn btn-success w-100">Kayıt Ol</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-dark text-light py-3 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small">
+      <span>© 2026 Calisthenics Takip</span>
+      <span>İletişim: <a href="mailto:ornek@gmail.com" class="text-warning text-decoration-none">ornek@gmail.com</a></span>
+      <a href="hakkinda.html" class="text-light text-decoration-none">Hakkında & Öneriler</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const mesajAlani = document.getElementById('authMesaj');
+
+    function gosterMesaj(metin, tur) {
+      mesajAlani.innerHTML = `<div class="alert alert-${tur} py-2">${metin}</div>`;
+    }
+
+    const kayitliKullanici = localStorage.getItem('kullanici_adi');
+    if (kayitliKullanici) {
+      document.getElementById('aktifAd').textContent = kayitliKullanici;
+      document.getElementById('aktifHesapKutusu').classList.remove('d-none');
+      document.getElementById('authFormKutusu').classList.add('d-none');
+    }
+
+    function cikisYap() {
+      localStorage.removeItem('kullanici_adi');
+      location.reload();
+    }
+
+    document.getElementById('girisForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('girisEmail').value;
+      const sifre = document.getElementById('girisSifre').value;
+      const res = await fetch('/api/giris', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, sifre })
+      });
+      const data = await res.json();
+      if (!res.ok) return gosterMesaj(data.hata, 'danger');
+      if (document.getElementById('hesabiKaydet').checked) {
+        localStorage.setItem('kullanici_adi', data.user.kullanici_adi);
+      }
+      gosterMesaj('Giriş başarılı! Yönlendiriliyorsunuz...', 'success');
+      setTimeout(() => location.href = 'index.html', 800);
+    });
+
+    document.getElementById('kayitForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const kullanici_adi = document.getElementById('kayitAd').value;
+      const email = document.getElementById('kayitEmail').value;
+      const sifre = document.getElementById('kayitSifre').value;
+      const res = await fetch('/api/kayit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kullanici_adi, email, sifre })
+      });
+      const data = await res.json();
+      if (!res.ok) return gosterMesaj(data.hata, 'danger');
+      localStorage.setItem('kullanici_adi', data.kullanici_adi);
+      gosterMesaj('Kayıt başarılı! Yönlendiriliyorsunuz...', 'success');
+      setTimeout(() => location.href = 'index.html', 800);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hareketler Rehberi - Calisthenics Takip</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .hareket-karti {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hareket-karti:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+    }
+    .anim-ikon {
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Calisthenics Takip</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="ekle.html">Antrenman Ekle</a></li>
+          <li class="nav-item"><a class="nav-link" href="liste.html">Liste</a></li>
+          <li class="nav-item"><a class="nav-link active" href="hareketler.html">Hareketler</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+          <li class="nav-item"><a class="nav-link" href="giris.html" id="navAuthLink">Giriş Yap</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4 flex-grow-1">
+    <h2 class="mb-3 text-center">Calisthenics Hareketler Rehberi</h2>
+    <p class="text-center text-muted mb-4">Temel hareketler, geliştirdiği kas grupları ve zorluk seviyeleri.</p>
+
+    <!-- Hareket Kartları -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="card h-100 hareket-karti border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0"><span class="anim-ikon">💪</span> Şınav (Push-up)</h5>
+              <span class="badge bg-success">Başlangıç</span>
+            </div>
+            <p class="text-muted small mb-2"><strong>Kaslar:</strong> Göğüs, Arka Kol (Triceps), Ön Omuz</p>
+            <p class="card-text">Vücut düz bir çizgi halinde tutulur, göğüs yere yaklaşana kadar dirsekler bükülür ve kontrollü itilir.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 hareket-karti border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0"><span class="anim-ikon">🏋️</span> Barfiks (Pull-up)</h5>
+              <span class="badge bg-warning text-dark">Orta</span>
+            </div>
+            <p class="text-muted small mb-2"><strong>Kaslar:</strong> Sırt (Lat), Ön Kol (Biceps), Omuz</p>
+            <p class="card-text">Bar omuz genişliğinde kavranır, çene barın üstüne çıkana kadar kürek kemikleri sıkılarak yukarı çekilir.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 hareket-karti border-0 shadow-sm">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="card-title mb-0"><span class="anim-ikon">🔥</span> Dips</h5>
+              <span class="badge bg-danger">İleri</span>
+            </div>
+            <p class="text-muted small mb-2"><strong>Kaslar:</strong> Alt Göğüs, Arka Kol, Omuz</p>
+            <p class="card-text">Paralel barda kollar kilitli başlanır, dirsekler 90 dereceye inene kadar kontrollü alçalıp yukarı itilir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- İlerleme Ağacı -->
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h4 class="card-title mb-3">İlerleme Ağacı (Progression Tree)</h4>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <strong>İtiş (Şınav):</strong>
+            Duvar Şınavı → Diz Şınavı → Normal Şınav → Elmas Şınav → <span class="text-danger fw-bold">Tek Kol Şınav</span>
+          </li>
+          <li class="list-group-item">
+            <strong>Çekiş (Barfiks):</strong>
+            Asılı Kalma (Dead Hang) → Avustralya Barfiksi → Negatif Barfiks → Normal Barfiks → <span class="text-danger fw-bold">Muscle-Up</span>
+          </li>
+          <li class="list-group-item">
+            <strong>Bacak (Squat):</strong>
+            Destekli Squat → Normal Squat → Bulgarian Split Squat → <span class="text-danger fw-bold">Pistol Squat</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Sakatlık Önleme Amaçlı Isınma Listesi -->
+    <div class="card border-0 shadow-sm border-start border-4 border-primary">
+      <div class="card-body">
+        <h4 class="card-title mb-2">Sakatlık Önleme Amaçlı Isınma (5 Dakika)</h4>
+        <p class="text-muted small mb-3">Antrenmana başlamadan önce eklemleri hazırlamak için aşağıdaki adımları işaretleyin:</p>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" id="isinma1">
+          <label class="form-check-label" for="isinma1"><strong>Bilek Isıtma:</strong> Bilek çevirme ve yerdeki avuç içi esnetme (60 sn)</label>
+        </div>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" id="isinma2">
+          <label class="form-check-label" for="isinma2"><strong>Omuz Mobilite:</strong> Kol çevirme ve omuz açma (60 sn)</label>
+        </div>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" id="isinma3">
+          <label class="form-check-label" for="isinma3"><strong>Skapula Aktivasyonu:</strong> Barda asılı kalarak kürek kemiği sıkma (10 tekrar)</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="isinma4">
+          <label class="form-check-label" for="isinma4"><strong>Nabız Yükseltme:</strong> Hafif tempolu Jumping Jack (45 sn)</label>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Ortak Footer -->
+  <footer class="bg-dark text-light py-3 mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small">
+      <span>© 2026 Calisthenics Takip</span>
+      <span>İletişim: <a href="mailto:ornek@gmail.com" class="text-warning text-decoration-none">ornek@gmail.com</a></span>
+      <a href="hakkinda.html" class="text-light text-decoration-none">Hakkında & Öneriler</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const aktifKullanici = localStorage.getItem('kullanici_adi');
+    if (aktifKullanici) {
+      document.getElementById('navAuthLink').textContent = aktifKullanici;
+    }
+  </script>
+</body>
+</html>
